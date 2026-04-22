@@ -74,37 +74,23 @@ static void renderSplash(void)
 }
 
 /*
- * Show a confirmation screen after selecting a menu item.
- * Displays the function name and waits for a key press.
+ * Show the selected feature name as a title screen.
+ * The feature's init() is called immediately after.
  */
 static void renderAction(void)
 {
     const char *name = s_items[s_cursorIdx].label;
-    uint8_t nameLen = 0;
-    const char *p = name;
-    while (*p++) nameLen++;
-
-    /* Center the name horizontally: (128 - nameLen*6) / 2 */
-    uint8_t x = (128 - nameLen * 6) / 2;
-
     OLED_Clear();
-    OLED_Display_string_5x7(0, 1, "[");
-    OLED_Display_string_5x7(6, 1, name);
-    OLED_Display_string_5x7(6 + nameLen * 6, 1, "]");
-    OLED_Display_string_5x7(8, 3, "Press KEY_BACK");
-    OLED_Display_string_5x7(12, 4, "to exit");
-
-    /* Execute the action after showing the screen */
-    if (s_items[s_cursorIdx].action != NULL) {
-        s_items[s_cursorIdx].action();
-    }
+    OLED_Display_string_5x7(0, 0, "[");
+    OLED_Display_string_5x7(6, 0, name);
 }
 
 static void enterAction(void)
 {
-    if (s_cursorIdx < s_itemCount && s_items[s_cursorIdx].action != NULL) {
+    if (s_cursorIdx < s_itemCount && s_items[s_cursorIdx].init != NULL) {
         s_state = MENU_STATE_RUNNING;
         renderAction();
+        s_items[s_cursorIdx].init();
     }
 }
 
@@ -150,8 +136,13 @@ void Menu_Tick(void)
             break;
 
         case MENU_STATE_RUNNING:
-            /* Action screen shown, wait for KEY_BACK to return */
+            if (s_items[s_cursorIdx].tick != NULL) {
+                s_items[s_cursorIdx].tick();
+            }
             if (key == KEY_BACK || key == KEY_OK) {
+                if (s_items[s_cursorIdx].exit != NULL) {
+                    s_items[s_cursorIdx].exit();
+                }
                 Menu_ExitToBrowse();
             }
             break;

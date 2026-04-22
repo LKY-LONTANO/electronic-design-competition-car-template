@@ -32,21 +32,16 @@
 
 #include "ti_msp_dl_config.h"
 #include "main.h"
-
-/* ============================================================
- * Menu action handlers — replace stub bodies with real logic
- * ============================================================ */
-
-static void actionSensorTest(void)   { /* TODO: sensor test logic */ }
-static void actionPidConfig(void)    { /* TODO: PID config logic */ }
-static void actionOledConfig(void)   { /* TODO: OLED config logic */ }
-static void actionSystemInfo(void)   { /* TODO: system info logic */ }
+#include "sensor_test.h"
+#include "pid_config.h"
+#include "oled_config.h"
+#include "system_info.h"
 
 static const MenuItem_t g_menuItems[] = {
-    {"Sensor Test",   actionSensorTest},
-    {"PID Config",    actionPidConfig},
-    {"OLED Config",   actionOledConfig},
-    {"System Info",   actionSystemInfo},
+    {"Sensor Test",   SensorTest_Init,   SensorTest_Tick,   SensorTest_Exit},
+    {"PID Config",    PidConfig_Init,    PidConfig_Tick,    PidConfig_Exit},
+    {"OLED Config",   OledConfig_Init,   OledConfig_Tick,   OledConfig_Exit},
+    {"System Info",   SystemInfo_Init,   SystemInfo_Tick,   SystemInfo_Exit},
 };
 
 int main(void)
