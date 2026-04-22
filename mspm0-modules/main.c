@@ -38,10 +38,10 @@
 #include "system_info.h"
 
 static const MenuItem_t g_menuItems[] = {
-    {"Sensor Test",   SensorTest_Init,   SensorTest_Tick,   SensorTest_Exit},
-    {"PID Config",    PidConfig_Init,    PidConfig_Tick,    PidConfig_Exit},
-    {"OLED Config",   OledConfig_Init,   OledConfig_Tick,   OledConfig_Exit},
-    {"System Info",   SystemInfo_Init,   SystemInfo_Tick,   SystemInfo_Exit},
+    {"Sensor Test",   SensorTest_Run},
+    {"PID Config",    PidConfig_Run},
+    {"OLED Config",   OledConfig_Run},
+    {"System Info",   SystemInfo_Run},
 };
 
 int main(void)
