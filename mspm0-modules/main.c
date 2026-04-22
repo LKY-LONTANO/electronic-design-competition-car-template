@@ -34,21 +34,13 @@
 #include "main.h"
 
 /* ============================================================
- * Menu action handler examples — replace with real logic
+ * Menu action handlers — replace stub bodies with real logic
  * ============================================================ */
 
-static void actionDemo(const char *name)
-{
-    OLED_Clear();
-    OLED_Display_string_5x7(0, 0, name);
-    OLED_Display_string_5x7(0, 2, "Running...");
-    Menu_ExitToBrowse();
-}
-
-static void actionSensorTest(void)   { actionDemo("Sensor Test"); }
-static void actionPidConfig(void)    { actionDemo("PID Config"); }
-static void actionOledConfig(void)   { actionDemo("OLED Config"); }
-static void actionSystemInfo(void)   { actionDemo("System Info"); }
+static void actionSensorTest(void)   { /* TODO: sensor test logic */ }
+static void actionPidConfig(void)    { /* TODO: PID config logic */ }
+static void actionOledConfig(void)   { /* TODO: OLED config logic */ }
+static void actionSystemInfo(void)   { /* TODO: system info logic */ }
 
 static const MenuItem_t g_menuItems[] = {
     {"Sensor Test",   actionSensorTest},

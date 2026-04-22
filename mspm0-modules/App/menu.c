@@ -73,11 +73,38 @@ static void renderSplash(void)
     OLED_Display_string_5x7(4,  6, "Press KEY to start");
 }
 
+/*
+ * Show a confirmation screen after selecting a menu item.
+ * Displays the function name and waits for a key press.
+ */
+static void renderAction(void)
+{
+    const char *name = s_items[s_cursorIdx].label;
+    uint8_t nameLen = 0;
+    const char *p = name;
+    while (*p++) nameLen++;
+
+    /* Center the name horizontally: (128 - nameLen*6) / 2 */
+    uint8_t x = (128 - nameLen * 6) / 2;
+
+    OLED_Clear();
+    OLED_Display_string_5x7(0, 1, "[");
+    OLED_Display_string_5x7(6, 1, name);
+    OLED_Display_string_5x7(6 + nameLen * 6, 1, "]");
+    OLED_Display_string_5x7(8, 3, "Press KEY_BACK");
+    OLED_Display_string_5x7(12, 4, "to exit");
+
+    /* Execute the action after showing the screen */
+    if (s_items[s_cursorIdx].action != NULL) {
+        s_items[s_cursorIdx].action();
+    }
+}
+
 static void enterAction(void)
 {
     if (s_cursorIdx < s_itemCount && s_items[s_cursorIdx].action != NULL) {
         s_state = MENU_STATE_RUNNING;
-        s_items[s_cursorIdx].action();
+        renderAction();
     }
 }
 
@@ -123,10 +150,10 @@ void Menu_Tick(void)
             break;
 
         case MENU_STATE_RUNNING:
-            /* Running state: action handler has control.
-               Menu_ExitToBrowse() is called by the handler
-               when the function completes. */
-            (void)key;
+            /* Action screen shown, wait for KEY_BACK to return */
+            if (key == KEY_BACK || key == KEY_OK) {
+                Menu_ExitToBrowse();
+            }
             break;
 
         default:
